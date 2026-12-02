@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-FINAL_COPY = ("article.md", "post.md", "page.md")
+FINAL_COPY = ("article.md", "post.md", "page.md", "text.md")  # text.md: /write-text (other-text.md)
 NEEDS_LIMITS = ("article", "portfolio")  # channels whose arc has a trade-offs and limits beat
 LIMITS_HEADING = re.compile(r"^#{2,4}\s+.*\b(limit|limits|limitations|trade-?offs?|caveats?(?![\w-])|where (it|this) (stops|breaks))\b", re.I | re.M)
 PLACEHOLDER = re.compile(r"^\s*\[[^\]]*\]\s*$")

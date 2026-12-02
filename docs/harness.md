@@ -62,7 +62,7 @@ flowchart TB
 
     subgraph L6 ["6. CI: GitHub Actions"]
         direction LR
-        checks["checks.yml: 209 tests and<br/>test_check_pieces.py"]:::gate
+        checks["checks.yml: 206 tests and<br/>test_check_pieces.py"]:::gate
         air["ai-review.yml: on the label only"]:::gate
     end
 
@@ -278,7 +278,7 @@ flowchart LR
 ## 6. Tests
 
 ```bash
-python3 -m unittest discover -s tests     # 209 tests, offline, about 2 seconds (2026-11-26)
+python3 -m unittest discover -s tests     # 206 tests, offline, about 2 seconds
 python3 scripts/test_check_pieces.py      # every piece in review, final or posted
 ```
 
@@ -288,8 +288,8 @@ Every test is offline: no network, no API key, no `anthropic` package. Tests tha
 |---|---|---|
 | `test_ai_review.py` | 30 | the reviewer's request, schema, quote check, both backends, fingerprint and calibration record; every rubric example on the right side of the script |
 | `test_ai_patterns.py` | 26 | every `HR-ai-` rule is evaluated by a detector or named as reviewer-only; the score weights match the rubric |
-| `test_guardrails.py` | 22 | the protected-files hook (file tools and shell writes) and the piece checker |
-| `test_post_types.py` | 19 | every LinkedIn post type file has its required sections and a check command |
+| `test_guardrails.py` | 23 | the protected-files hook (file tools and shell writes) and the piece checker |
+| `test_post_types.py` | 15 | every LinkedIn post type file has its required sections and a check command |
 | `test_scripts.py` | 19 | `test_check_text.py` and `doctor.py` |
 | `test_content_hooks.py` | 17 | the post-write, Stop and commit hooks always put written content through the checks |
 | `test_pairs.py` | 16 | first versions saved once, pairs captured at approval, labels |
@@ -301,7 +301,7 @@ Every test is offline: no network, no API key, no `anthropic` package. Tests tha
 | `test_repos.py` | 5 | clone and fast-forward of a throwaway repo |
 | `test_repetition.py` | 3 | the repetition warnings |
 
-The counts are `def test_` methods per file on 2026-11-26; `unittest` reports 209 in total.
+The counts are `def test_` methods per file in this build; `unittest` reports 206 in total.
 
 ### The rules lock
 
@@ -349,4 +349,5 @@ Checked on 2026-11-25.
 - **The reviewer is not calibrated.** Until the own set passes with 10 review cases, it is a second opinion, not a verdict.
 - **Chat text is checked only when it is quoted.** Text in the user's name shown without `> ` is not checked.
 - **Tracing is literal.** The structure check proves a number or link is in the ledger, not that the ledger row says the same thing.
+- **The rule-file guard reads commands, not their effects.** It asks before a shell command that names a protected file, but a command that removes or reverts a whole folder (`rm -rf scripts`, `git checkout -- .`) passes unasked; CI's rules lock then fails the pull request when a rule, a check or a case is gone. Parsing every way a shell can delete a folder was tried and dropped (2026-11-27): it missed `bash -c` and `find -delete` and prompted on ordinary commands.
 - **No guard stops a change the user approves.** The hook and the lock make it visible; the user's yes still goes through.

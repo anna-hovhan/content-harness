@@ -1,13 +1,13 @@
 # Post types
 
-A post type is a blueprint for one kind of LinkedIn post that comes up again and again and goes wrong in known ways. Leaving a job is the first. The workflow (`system/20-linkedin-posts/linkedin-post.md`) runs as usual; the type replaces its standard arc (Hook, The detail, What it means, Close) with the type's own lines, and adds the steps where a wrong move would cost the user something. A type is part of `/write-linkedin-post`, never a skill of its own, so a LinkedIn post still has one path.
+A post type is a blueprint for one kind of LinkedIn post that comes up again and again and goes wrong in known ways. None ships in this build; add your own with the steps below. The workflow (`system/20-linkedin-posts/linkedin-post.md`) runs as usual; the type replaces its standard arc (Hook, The detail, What it means, Close) with the type's own lines, and adds the steps where a wrong move would cost the user something. A type is part of `/write-linkedin-post`, never a skill of its own, so a LinkedIn post still has one path.
 
 ## When the workflow uses one
 
 At Step 0 the workflow lists the files in this folder (every `.md` file but this README) and reads the "Use it when" line of each:
 
 - When one matches the idea, the workflow follows that file from Step 1 on.
-- When the user names a type (`/write-linkedin-post leaving a job: <idea>`, or "a post about leaving my job"), it uses that one.
+- When the user names a type (`/write-linkedin-post <type>: <idea>`), it uses that one.
 - When two match, it asks the user which, in the same batch as its other questions.
 - When none matches, the post takes the standard arc.
 
@@ -51,4 +51,4 @@ So a type adds to the rules above it and never relaxes them, with two exceptions
 2. If the type needs fields of its own in the draft, add `../templates/post-<type>.md` with the sections of `post.md` (`**Status:**`, `## Post`, `## Other hooks to try`, `## Check before posting`), so the checkers count and read it the same way. Otherwise point `**Template:**` at `post.md`.
 3. Run `python3 scripts/test_check_text.py system/20-linkedin-posts/post-types/<type>.md` and fix every error, then `python3 -m unittest discover -s tests`.
 
-Nothing else has to change: the workflow finds the file by listing this folder, and the tests read every file in it. The docs name leaving a job only as an example.
+Nothing else has to change: the workflow finds the file by listing this folder, and the tests read every file in it.

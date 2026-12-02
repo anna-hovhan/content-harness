@@ -50,6 +50,7 @@ VOICE_LIBRARY = ("workspace", "tone-of-voice")  # the user's own writing, kept e
 NOT_COPY = {"brief.md", "evidence.md", "visuals.md", "readme.md", "content-log.md", "feedback-log.md", "feedback.md",
             "meta.json"}
 COPY_NAME = re.compile(r"^(?:cv|cover)[-_ ]|cover[-_ ]?letter", re.I)
+RULE_FOLDERS = ("system", "scripts", "tests", "docs", ".claude", ".github", "publish")
 MAX_LINES = 12
 QUOTE_MIN_WORDS = 8  # a shorter quote is a name or a phrase, not text in the user's name
 TAIL_BYTES = 2_000_000  # how much of the transcript's end the chat check reads
@@ -77,6 +78,14 @@ def is_content_file(path: str | Path, root: Path = ROOT) -> bool:
         return False
     except ValueError:
         pass
+    # The repo's own rules, scripts, tests and docs are never copy, whatever their name: cover-letter-rules.md
+    # describes a cover letter, it is not one.
+    for folder in RULE_FOLDERS:
+        try:
+            p.resolve().relative_to((root / folder).resolve())
+            return False
+        except ValueError:
+            pass
     try:
         p.resolve().relative_to((root / "workspace" / "pieces").resolve())
         return True

@@ -4,7 +4,7 @@
     {
       "id": "plain-words",
       "date": "2026-11-10",
-      "piece": "2026-11-07-company-brain-linkedin-article",
+      "piece": "example",
       "feedback": "Written for a non-technical reader: a plain-words formulation for a tech-savvy audience.",
       "expect": "error",
       "contains": "banned phrase 'in plain words'",
@@ -13,7 +13,7 @@
     {
       "id": "no-engineering-needed",
       "date": "2026-11-10",
-      "piece": "2026-11-07-company-brain-linkedin-article",
+      "piece": "example",
       "feedback": "Reassures a technical reader that no technical skill is needed.",
       "expect": "error",
       "contains": "banned phrase 'no engineering needed'",
@@ -22,7 +22,7 @@
     {
       "id": "floors-analogy",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "An analogy standing in for a term the reader knows (layers).",
       "expect": "review",
       "criterion": "explaining-down",
@@ -31,7 +31,7 @@
     {
       "id": "chief-of-staff",
       "date": "2026-11-10",
-      "piece": "2026-11-07-company-brain-linkedin-article",
+      "piece": "example",
       "feedback": "An analogy standing in for a term the reader knows (an agent).",
       "expect": "review",
       "criterion": "explaining-down",
@@ -40,7 +40,7 @@
     {
       "id": "try-it-break-it",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "A call to try and adopt the tool, where the register should be knowledge sharing.",
       "expect": "review",
       "criterion": "selling",
@@ -49,7 +49,7 @@
     {
       "id": "promise-tagline",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "The cover tagline promised an outcome instead of naming the mechanism.",
       "expect": "review",
       "criterion": "selling",
@@ -58,7 +58,7 @@
     {
       "id": "two-problems-one-so",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "Two paragraphs name two different problems (shared context, strategic alignment), and a 'so' joins them as if one caused the other.",
       "expect": "review",
       "criterion": "false-link",
@@ -67,7 +67,7 @@
     {
       "id": "i-title",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "The headline starts with 'I' and reads as an announcement.",
       "expect": "error",
       "contains": "starts with 'I' or 'We'",
@@ -76,7 +76,7 @@
     {
       "id": "montage-opening",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "The opening paragraph is a montage of fragments and reads as dramatic.",
       "expect": "error",
       "contains": "montage",
@@ -85,7 +85,7 @@
     {
       "id": "staccato",
       "date": "2026-11-10",
-      "piece": "2026-11-07-company-brain-linkedin-article",
+      "piece": "example",
       "feedback": "A run of short staccato sentences, a pattern the user's voice guide rules out.",
       "expect": "error",
       "contains": "staccato",
@@ -94,7 +94,7 @@
     {
       "id": "brain-dump-literal",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "The user's points were written up as given, without a fact-check or the writer's own analysis.",
       "expect": "review",
       "criterion": "unchecked-claim",
@@ -103,7 +103,7 @@
     {
       "id": "approved-title",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "Approved.",
       "expect": "pass",
       "text": "# Shared context for agents is an operating model problem"
@@ -111,7 +111,7 @@
     {
       "id": "approved-opening",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "Approved. On 2026-11-22 the user asked for no sweeping words such as \"nobody\", which became house rule HR-no-sweeping-words on 2026-11-24, so this case keeps every sentence of the approved text but the one that said \"meetings nobody wrote up\" and \"nobody can say which version is current\".",
       "expect": "pass",
       "text": "Two problems limit what agents can do inside a company.\n\nThe second problem is alignment, and it remains even where the strategy is written down: nothing links it to the work. So every week, people answer the same \"so what?\" question from scratch: how does what I did this week connect to the company's strategy?"
@@ -119,7 +119,7 @@
     {
       "id": "approved-tagline",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "Approved.",
       "expect": "pass",
       "text": "Your week links to team and company goals, and you choose what reaches your team."
@@ -127,7 +127,7 @@
     {
       "id": "approved-limitations",
       "date": "2026-11-10",
-      "piece": "2026-11-09-company-brain-article-short",
+      "piece": "example",
       "feedback": "Approved: prose, at most 150 words.",
       "expect": "pass",
       "text": "Company Brain is a prototype that no real team has run yet; its multi-user design has been exercised only by its test suite. Its privacy rests on shared-folder permissions and a person's yes, and the yes is enforced by convention: Claude works with the person's own access, so it can technically approve anything they can. Human approval is a sound control, but only as one layer, since frequent prompts get approved by reflex.\n\nIn an enterprise, data owners decide who may see what, and IT and security enforce it in the identity provider and in the systems that hold the data. A real deployment would add single sign-on and provisioning, agents with their own scoped and short-lived credentials, authorization checked where the data lives, permissions that follow content into summaries and search, sensitivity labels and private areas, an audit trail of who approved what, and retention and residency rules."
@@ -135,7 +135,7 @@
     {
       "id": "second-beat-fragment",
       "date": "2026-11-10",
-      "piece": "voice",
+      "piece": "example",
       "feedback": "The user's own pattern: a full sentence, then one short fragment as a second beat. It must keep passing.",
       "expect": "pass",
       "text": "Google AI Studio's launch is cool. But I will stick to my stack. At least for now."
@@ -258,7 +258,7 @@
     {
       "id": "repeated-thesis",
       "date": "2026-11-13",
-      "piece": "2026-11-12-company-brain-article-refined",
+      "piece": "example",
       "feedback": "The same point returned in the hook, the reframe, a section and the close.",
       "expect": "review",
       "criterion": "repeated-idea",
@@ -267,7 +267,7 @@
     {
       "id": "trivial-mechanics",
       "date": "2026-11-13",
-      "piece": "2026-11-12-company-brain-article-refined",
+      "piece": "example",
       "feedback": "Ordinary behaviour spelled out: what a dry run does, which connectors feed a note.",
       "expect": "review",
       "criterion": "trivial-detail",

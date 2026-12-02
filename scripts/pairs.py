@@ -45,7 +45,7 @@ FEEDBACK_FILE = "feedback.md"
 MAIN_COPY = test_check_pieces.FINAL_COPY + ("text.md", "draft.md")  # the piece's main copy, approved copy first
 APPROVED = {"final", "posted"}
 SNAPSHOT_AT = "review"
-SINCE = "2026-11-25"  # pieces dated before this went through feedback before first versions were saved: left out
+SINCE = "2026-11-25"  # pieces dated before this are left out of first-version saving (set it to your own start date)
 IMAGE_MARKER = re.compile(r"^\[IMAGE [^\]]*\]$")
 
 

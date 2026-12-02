@@ -16,7 +16,7 @@ A beat that is easy in words gets no picture. Typical counts: a post 1, an artic
 
 | Shown on | Design system | Made in |
 |---|---|---|
-| posts, articles, one-pagers, slides, heroes, covers, decks | AH Visuals (light glass or deep blue gradients, Syne) | design-assistant, with the commands below |
+| posts, articles, one-pagers, slides, heroes, covers, decks | design-assistant's own brand rules | design-assistant, with the commands below |
 
 Use design-assistant's own decision rule (`{design_commands}/visual-brief.md`):
 

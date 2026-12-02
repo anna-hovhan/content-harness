@@ -62,7 +62,7 @@ flowchart TB
     subgraph guards ["Guards: they run without being asked"]
         direction LR
         g1["Session hooks: protect_rules.py asks before a rule file changes;<br/>a check after every write and at every turn end, quoted chat text included;<br/>the commit check denies on errors"]:::guard
-        g2["CI on every pull request: 209 tests incl. the rules lock<br/>and the feedback cases; test_check_pieces.py"]:::guard
+        g2["CI on every pull request: 206 tests incl. the rules lock<br/>and the feedback cases; test_check_pieces.py"]:::guard
         g3["Your corrections: tests/feedback/cases.json,<br/>rewrite pairs, house rules with HR- IDs"]:::guard
     end
 
