@@ -29,12 +29,10 @@ import test_check_text  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "workspace" / "content-log.md"
 CHECKED = {"review", "final", "posted"}
-FINAL_COPY = ("article.md", "post.md", "page.md")
+FINAL_COPY = ("article.md", "post.md", "page.md", "text.md")  # text.md: the final copy of /write-text (other-text.md)
 POST_WORD_LIMIT = 200  # the user's writing rules ({writing_overrides}, MY_WRITING_RULES.md), docs/channels.md
-BLOG_WORD_LIMIT = 880  # a 4-minute read on the site (it counts 220 words a minute): the user's writing rules, set 2026-11-25
-BLOG_LIMIT_FROM = "2026-11-25"  # the cap applies to blog posts started from this date (the content log's date column);
-# the user exempted the posts written before it, which were all published by then: "apply this rule only for the future
-# blogposts. previously posted ones can be ignored" (2026-11-25)
+BLOG_WORD_LIMIT = 880  # a 4-minute read at 220 words a minute
+BLOG_LIMIT_FROM = "2026-11-25"  # the cap applies to blog posts started from this date (the content log's date column)
 VOICE_LIBRARY = "tone-of-voice"  # workspace/tone-of-voice/: the user's own writing, kept as written, never checked
 
 
@@ -85,8 +83,9 @@ def check_piece(row: dict, workspace: Path) -> tuple[Path | None, dict | None]:
         max_words = BLOG_WORD_LIMIT if row["date"] >= BLOG_LIMIT_FROM else None
     else:
         max_words = POST_WORD_LIMIT if "post" in channel else None
+    # The channel too, as the write hook passes it: its rules (no markdown in a LinkedIn post) are checked in CI as well.
     result = test_check_text.check(path.read_text(encoding="utf-8"), max_words,
-                              visuals.read_text(encoding="utf-8") if visuals.exists() else None)
+                              visuals.read_text(encoding="utf-8") if visuals.exists() else None, channel=row["channel"])
     structure = test_check_structure.check_folder(folder, row["channel"], row["status"])
     result["errors"] = result["errors"] + structure["errors"]
     result["warnings"] = result["warnings"] + structure["warnings"]

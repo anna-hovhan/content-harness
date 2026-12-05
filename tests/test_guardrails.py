@@ -127,6 +127,23 @@ class CheckStructureTests(unittest.TestCase):
             self.assertFalse(capped("2026-11-24", "2026-11-24-old-blog-post"))
             self.assertTrue(capped("2026-11-25", "2026-11-25-new-blog-post"))
 
+    def test_ci_checks_the_final_text_of_other_text_and_the_channel_rules(self):
+        # /write-text saves its final copy as text.md, and a LinkedIn post renders no markdown: CI checks both.
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            (ws / "bio").mkdir()
+            (ws / "bio" / "text.md").write_text("A plain bio — with a dash.\n", encoding="utf-8")
+            path, result = test_check_pieces.check_piece(
+                {"date": "2026-11-27", "piece": "p", "channel": "Other text", "status": "final", "folder": "bio"}, ws)
+            self.assertEqual(path.name, "text.md")
+            self.assertTrue(any("dash" in e for e in result["errors"]))
+            self.assertFalse(any("no article.md" in e for e in result["errors"]), result["errors"])  # the structure check knows text.md
+            (ws / "post").mkdir()
+            (ws / "post" / "post.md").write_text("**A bold claim** in a post.\n", encoding="utf-8")
+            _, result = test_check_pieces.check_piece(
+                {"date": "2026-11-27", "piece": "p", "channel": "LinkedIn post", "status": "final", "folder": "post"}, ws)
+            self.assertTrue(any("bold" in e.lower() for e in result["errors"]), result["errors"])
+
     def test_open_markers_warn_in_review_and_fail_once_final(self):
         self.assertTrue(test_check_structure.check(None, None, "[CHECK: x]\n", "", "review")["warnings"])
         self.assertIn("open marker: [CHECK: x] in a piece marked final",

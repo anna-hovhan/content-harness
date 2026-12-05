@@ -43,7 +43,9 @@ class ContentFileTests(unittest.TestCase):
                "/elsewhere/50-applications/Acme/cover_letter_Acme.md", "/elsewhere/50-applications/Acme/cv_Acme_PM.md"]
         no = ["workspace/pieces/x/brief.md", "workspace/pieces/x/evidence.md", "workspace/pieces/x/visuals.md",
               "system/00-core/house-rules.md", "docs/guardrails.md", "scripts/test_check_text.py", "workspace/content-log.md",
-              "workspace/pieces/x/preview.html", "README.md"]
+              "workspace/pieces/x/preview.html", "README.md",
+              # rule files named after what they describe are rules, not copy
+              "system/40-job-applications/cover-letter-rules.md", "system/40-job-applications/cv-rules.md"]
         for path in yes:
             self.assertTrue(test_check_content.is_content_file(path, ROOT), path)
         for path in no:

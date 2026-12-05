@@ -54,6 +54,7 @@ POSTS_LEFT_OUT = ROOT / "tests" / "feedback" / "posts-left-out.json"
 MIN_REVIEW_CASES = 10  # below this, a perfect score says little about the next piece
 MIN_PASS_CASES = 5
 EXAMPLE_PIECE = "house-rules"  # cases taken from the rules' own examples, not from the user's corrections
+EXAMPLE_PIECES = (EXAMPLE_PIECE, "example")  # the public build ships the author's cases as examples
 # Rough per-call usage for the estimate: rubric and prompt plus a short case, and the reply with thinking.
 EST_INPUT_TOKENS, EST_OUTPUT_TOKENS = 2500, 1500
 PRICE_PER_MTOK = {"claude-opus-5-5": (4.00, 20.00)}  # input, output; check current pricing before relying on it
@@ -151,7 +152,7 @@ def judge(negatives: list[dict], positives: list[dict], run, which: str = "own",
         status = "smoke test passed" if not reasons else "smoke test failed"
         reasons.append("synthetic text: shows whether the reviewer knows each criterion, never a calibration on the user")
     else:
-        own = [c for c in negatives if c.get("piece") != EXAMPLE_PIECE]
+        own = [c for c in negatives if c.get("piece") not in EXAMPLE_PIECES]
         if len(own) < MIN_REVIEW_CASES:
             reasons.append(f"only {len(own)} review cases from the user's corrections, {MIN_REVIEW_CASES} needed")
         if len(positives) < MIN_PASS_CASES:
@@ -182,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
             else f"on the Claude plan's usage (about ${estimate:.2f} at API prices)")
     print(f"{ai_review.MODEL}, effort {ai_review.EFFORT}, backend {which_backend}, "
           f"fingerprint {ai_review.fingerprint(backend_name=which_backend)}, set {args.which}")
-    own = sum(c.get("piece") != EXAMPLE_PIECE for c in negatives)
+    own = sum(c.get("piece") not in EXAMPLE_PIECES for c in negatives)
     need = f" ({own} from the user's corrections, {MIN_REVIEW_CASES} needed)" if args.which == "own" else ""
     print(f"{len(negatives)} texts to flag{need}, {len(positives)} approved texts: {calls} calls, {cost}")
     if args.dry_run:
